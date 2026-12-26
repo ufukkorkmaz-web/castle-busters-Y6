@@ -526,8 +526,8 @@ const QUESTIONS = [
   { q:"Which word has a silent “e” at the end?", options:["imagine", "coffee", "he", "she"], answer:0 },
   { q:"Which word has NO silent letter?", options:["lemon", "wrestle", "ghost", "numb"], answer:0 },
   { q:"Which letters are silent in “yacht”?", options:["c and h", "y and a", "a and t", "y and t"], answer:0 },
-  { q:"What does BCE stand for?", options:["Before Common Era", "Before Celtic Empire", "British Common English", "Beginning of Century Era"], answer:0 },
-  { q:"What does CE stand for?", options:["Common Era", "Century End", "Central England", "Common English"], answer:0 },
+  { q:"What does BCE stand for?", options:["Before Common Era", "Before Christian Empire", "British Common English", "Beginning of Century Era"], answer:0 },
+  { q:"What does CE stand for?", options:["Common Era", "Century End", "Christian England", "Common English"], answer:0 },
   { q:"Which language did the Romans bring with them?", options:["Latin", "Greek", "Old Norse", "German"], answer:0 },
   { q:"Today Latin is often called a ____ language.", options:["dead", "new", "silent", "secret"], answer:0 },
   { q:"About what percentage of English words come from Latin?", options:["29%", "4%", "60%", "90%"], answer:0 },
@@ -544,6 +544,7 @@ const QUESTIONS = [
   { q:"Who was at the top of feudal society?", options:["the King", "the Lords", "the Knights", "the Peasants"], answer:0 },
   { q:"Who was at the bottom of feudal society?", options:["the Peasants", "the Lords", "the Knights", "the King"], answer:0 },
   { q:"Who fought for the Lords?", options:["the Knights", "the Jesters", "the Peasants", "the Scholars"], answer:0 },
+  { q:"When were the city gates usually closed?", options:["at sunset", "at sunrise", "at noon", "after breakfast"], answer:0 },
   { q:"A person who watched the city for smoke was called a ____.", options:["firewatcher", "jester", "peasant", "scholar"], answer:0 },
   { q:"What is another name for the plague?", options:["Black Death", "Dark Age", "Lost Years", "Silent Fever"], answer:0 },
   { q:"Which animal is linked to the start of the plague?", options:["the rat", "the donkey", "the horse", "the sheep"], answer:0 },
@@ -1272,7 +1273,6 @@ function renderQuestion(team) {
   u.card.classList.remove('locked');
   u.qtext.innerHTML = '';
   const qs = document.createElement('span'); qs.textContent = q.q; u.qtext.appendChild(qs);
-  fitQuestionText(u.qtext, qs);
   u.opts.innerHTML = '';
   st.opts.forEach((o, idx) => {
     const b = el('button', 'opt');
@@ -1280,6 +1280,7 @@ function renderQuestion(team) {
     b.addEventListener('pointerdown', e => { e.preventDefault(); answer(team, idx, b); });
     u.opts.appendChild(b);
   });
+  fitQuestionText(u.qtext, qs);   // after the answers: their height decides the room left
 }
 
 // Load the next question. If the game is paused by the help screen, remember to do it when play resumes.
@@ -2011,7 +2012,7 @@ document.getElementById('restart').addEventListener('click', () => { if (confirm
   running = false;                                      // paused until START is pressed on the intro screen
   buildIntroArt();
   document.querySelector('.ititle').insertAdjacentHTML('beforebegin', CREST);
-  document.querySelector('.ititle').insertAdjacentHTML('afterend', '<div class="iribbon">REVISION BATTLE</div>');
+  document.querySelector('.ititle').insertAdjacentHTML('afterend', '<div class="iribbon">YEAR 6</div>');
   startIntroScene();
   introEl.style.display = 'flex';
   document.getElementById('istart').focus({ preventScroll: true });
